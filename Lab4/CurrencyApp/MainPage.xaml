@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CurrencyApp.Core.ViewModels;assembly=CurrencyApp.Core"
+             x:Class="CurrencyApp.MainPage"
+             x:DataType="vm:MainViewModel"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label Text="Конвертер валют"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <!-- Выбор даты -->
+            <HorizontalStackLayout HorizontalOptions="End" Spacing="8">
+                <Label Text="Дата" VerticalOptions="Center" />
+                <DatePicker Date="{Binding SelectedDate}"
+                            MaximumDate="{Binding MaximumDate}"
+                            Format="dd.MM.yyyy" />
+            </HorizontalStackLayout>
+
+            <!-- Подсказка: на какую дату взят курс -->
+            <Label Text="{Binding RateInfo}"
+                   FontSize="13"
+                   HorizontalOptions="End"
+                   HorizontalTextAlignment="End" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <!-- Ошибка загрузки и кнопка повтора -->
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}"
+                   TextColor="Red" />
+            <Button Text="Повторить"
+                    IsVisible="{Binding HasError}"
+                    Command="{Binding RefreshCommand}" />
+
+            <!-- Из какой валюты -->
+            <Grid ColumnDefinitions="2*,*" ColumnSpacing="12">
+                <Picker ItemsSource="{Binding Currencies}"
+                        SelectedItem="{Binding FromCurrency}"
+                        VerticalOptions="Center" />
+                <Entry Grid.Column="1"
+                       Keyboard="Numeric"
+                       Text="{Binding FromAmount}"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <!-- В какую валюту -->
+            <Grid ColumnDefinitions="2*,*" ColumnSpacing="12">
+                <Picker ItemsSource="{Binding Currencies}"
+                        SelectedItem="{Binding ToCurrency}"
+                        VerticalOptions="Center" />
+                <Entry Grid.Column="1"
+                       Keyboard="Numeric"
+                       Text="{Binding ToAmount}"
+                       VerticalOptions="Center" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
